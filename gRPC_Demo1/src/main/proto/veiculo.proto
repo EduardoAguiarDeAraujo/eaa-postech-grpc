@@ -1,0 +1,20 @@
+syntax = "proto3";
+package br.eng.eaa;
+
+option java_package = "br.eng.eaa.grpc";
+option java_multiple_files = true;
+
+message Veiculo {
+  int32 id = 1;
+  string modelo = 2;
+  string marca = 3;
+  int32 ano = 4;
+}
+
+message VeiculoRequest {
+  int32 id = 1;
+}
+
+service VeiculoService {
+  rpc GetVeiculo (VeiculoRequest) returns (Veiculo);
+}
